@@ -8,7 +8,7 @@
 // @downloadURL     https://github.com/Tosox/goons-tracker-local-times/releases/latest/download/goons-tracker-local-times.user.js
 // @icon            https://github.com/Tosox/goons-tracker-local-times/blob/master/assets/icon.png?raw=true
 // @description     Converts Goons tracker timestamps into your local time or relative elapsed time
-// @version         1.2.0
+// @version         1.2.1
 // @license         MIT
 // @copyright       Copyright (c) 2026 Tosox
 // @match           https://www.goon-tracker.com/*
@@ -685,7 +685,7 @@
                 const tds = elementsFrom(":scope > tr", (tr) => qa(":scope > td", tr)[1], tbody);
                 convertElements(tds, {
                     parse: parseTarkovGoon,
-                    sourceTz: "America/New_York",
+                    sourceTz: q("select", section)?.value,
                     title: (orig, tz, local) => `Original: ${orig} (interpreted as ${tz})\nLocal: ${local}`
                 });
             },
